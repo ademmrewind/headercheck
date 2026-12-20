@@ -1,0 +1,48 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "headercheck"
+version = "0.1.0"
+description = "Grade a website's HTTPS, TLS certificate, security headers and cookies from the command line or CI. Zero dependencies."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Adem" }]
+keywords = ["security", "http-headers", "csp", "hsts", "tls", "ssl", "cli", "github-action", "devsecops"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Environment :: Console",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Topic :: Internet :: WWW/HTTP",
+  "Topic :: Security",
+  "Typing :: Typed",
+]
+dependencies = ["certifi; sys_platform == 'win32'"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+headercheck = "headercheck.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/ademmrewind/headercheck"
+Issues = "https://github.com/ademmrewind/headercheck/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/headercheck"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
